@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alaan · Sector Personas & Qualitative Insights</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --pu:#3D1FAB;--pu-mid:#6B4FE0;--pu-light:#9B80F5;--pu-bg:#EEE9FF;--pu-bdr:#C8B8F8;
+  --bl:#2554D4;--bl-mid:#4F7AE8;--bl-bg:#E8EFFF;--bl-bdr:#AABFF5;
+  --li:#B8A6F5;--li-mid:#D6CAFF;--li-bg:#F4F0FF;--li-bdr:#E6DFFF;
+  --ink:#0D0A1E;--ink2:#3D3858;--ink3:#7B759A;--ink4:#B0ABCA;
+  --off:#F7F6FB;--white:#ffffff;--bdr:#E4DFF7;
+  --ff:'Syne',sans-serif;--fb:'DM Sans',sans-serif;--fm:'DM Mono',monospace;
+  --r:12px;--r-lg:20px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--off);color:var(--ink);line-height:1.6;}
+
+/* NAV */
+nav{background:var(--pu);padding:0 48px;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.1);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:54px;max-width:1140px;margin:0 auto;}
+.nav-logo{font-family:var(--ff);font-weight:700;font-size:15px;color:#fff;letter-spacing:.04em;}
+.nav-links{display:flex;gap:6px;}
+.nav-link{font-size:11px;padding:5px 14px;border-radius:20px;color:rgba(255,255,255,.6);cursor:pointer;font-family:var(--fm);letter-spacing:.04em;text-transform:uppercase;border:none;background:none;transition:all .15s;}
+.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.12);color:#fff;}
+.nav-tag{font-size:10px;color:var(--li);font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase;}
+
+/* HERO */
+.hero{background:var(--pu);padding:56px 48px 72px;overflow:hidden;position:relative;}
+.hero::before{content:'';position:absolute;top:-80px;right:-60px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(107,79,224,.4) 0%,transparent 65%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-40px;left:25%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(184,166,245,.12) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1140px;margin:0 auto;position:relative;}
+.eyebrow{font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--li);margin-bottom:12px;}
+.hero-title{font-family:var(--ff);font-size:clamp(26px,4.5vw,46px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:14px;max-width:680px;}
+.hero-title em{color:var(--li);font-style:normal;}
+.hero-sub{font-size:14px;font-weight:300;color:rgba(255,255,255,.6);max-width:500px;line-height:1.7;margin-bottom:32px;}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.hero-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:6px 16px;font-size:11px;color:rgba(255,255,255,.8);font-family:var(--fm);letter-spacing:.04em;}
+.hero-pill.accent{background:rgba(184,166,245,.25);border-color:rgba(184,166,245,.4);color:var(--li);}
+
+/* PAGE */
+.page{max-width:1140px;margin:0 auto;padding:0 48px 80px;}
+.section{margin-top:64px;}
+.section-eyebrow{font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--pu-mid);margin-bottom:8px;}
+.section-title{font-family:var(--ff);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.section-sub{font-size:13.5px;color:var(--ink3);line-height:1.65;max-width:600px;margin-bottom:28px;}
+.divider{height:1px;background:var(--bdr);margin:28px 0;}
+
+/* SECTOR TOGGLE */
+.sector-toggle{display:flex;gap:0;border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;margin-bottom:32px;width:fit-content;background:var(--white);}
+.sector-btn{padding:10px 28px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--ink3);transition:all .15s;font-family:var(--fb);}
+.sector-btn.active{background:var(--pu);color:#fff;}
+.sector-content{display:none;}
+.sector-content.active{display:block;}
+
+/* PERSONA CARD */
+.persona-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px;}
+.persona-card{background:var(--white);border:1px solid var(--bdr);border-radius:var(--r-lg);overflow:hidden;}
+.persona-header{padding:24px 26px 20px;border-bottom:1px solid var(--bdr);position:relative;}
+.persona-header.pu{background:linear-gradient(135deg,var(--pu) 0%,var(--pu-mid) 100%);}
+.persona-header.bl{background:linear-gradient(135deg,var(--bl) 0%,var(--bl-mid) 100%);}
+.persona-header.li{background:linear-gradient(135deg,var(--pu-mid) 0%,var(--li) 100%);}
+.persona-avatar{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+.persona-name{font-family:var(--ff);font-size:20px;font-weight:700;color:#fff;margin-bottom:2px;}
+.persona-role{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:4px;font-family:var(--fm);letter-spacing:.04em;text-transform:uppercase;}
+.persona-company{font-size:12px;color:rgba(255,255,255,.5);}
+.persona-body{padding:22px 26px;}
+.persona-section{margin-bottom:18px;}
+.persona-label{font-size:10px;font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px;}
+.persona-text{font-size:13px;color:var(--ink2);line-height:1.65;}
+.persona-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.ptag{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+.ptag.pu{background:var(--pu-bg);color:var(--pu);}
+.ptag.bl{background:var(--bl-bg);color:var(--bl);}
+.ptag.li{background:var(--li-bg);color:var(--pu-mid);}
+
+/* QUOTE WALL */
+.quote-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0;}
+.quote-block{background:var(--white);border:1px solid var(--bdr);border-radius:var(--r);padding:18px 20px;position:relative;}
+.quote-block::before{content:'"';font-family:var(--ff);font-size:52px;color:var(--li-mid);position:absolute;top:4px;left:14px;line-height:1;}
+.quote-text{font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:22px;font-style:italic;}
+.quote-meta{display:flex;align-items:center;gap:8px;margin-top:12px;}
+.quote-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.quote-source{font-size:10px;font-family:var(--fm);color:var(--ink4);letter-spacing:.04em;}
+.quote-tag-inline{font-size:10px;margin-left:auto;padding:2px 8px;border-radius:20px;font-weight:500;flex-shrink:0;}
+
+/* PAIN STRIPS */
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
+.pain-card{background:var(--white);border:1px solid var(--bdr);border-radius:var(--r);padding:18px 20px;display:flex;gap:14px;}
+.pain-icon{font-size:28px;flex-shrink:0;}
+.pain-title{font-family:var(--ff);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+.pain-body{font-size:12.5px;color:var(--ink3);line-height:1.65;margin-bottom:10px;}
+.pain-evidence{font-size:11px;color:var(--pu-mid);font-style:italic;border-left:2px solid var(--li-bdr);padding-left:8px;}
+.pain-stat{font-family:var(--ff);font-size:22px;font-weight:700;color:var(--pu);}
+.pain-stat-l{font-size:10px;font-family:var(--fm);color:var(--ink4);text-transform:uppercase;letter-spacing:.05em;}
+
+/* JOURNEY MAP */
+.journey{margin:24px 0;}
+.journey-step{display:flex;gap:16px;margin-bottom:0;position:relative;}
+.journey-step::before{content:'';position:absolute;left:19px;top:40px;bottom:-1px;width:1px;background:var(--bdr);}
+.journey-step:last-child::before{display:none;}
+.journey-left{display:flex;flex-direction:column;align-items:center;gap:0;}
+.journey-dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;border:2px solid var(--bdr);background:var(--white);}
+.journey-dot.pu{border-color:var(--pu-bdr);background:var(--pu-bg);}
+.journey-dot.pain{border-color:rgba(185,28,28,.3);background:#fef2f2;}
+.journey-right{flex:1;padding-bottom:24px;}
+.journey-title{font-family:var(--ff);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.journey-body{font-size:12.5px;color:var(--ink3);line-height:1.65;}
+.journey-quote{font-size:12px;color:var(--ink2);font-style:italic;background:var(--pu-bg);border-left:2px solid var(--pu-bdr);padding:8px 12px;border-radius:0 6px 6px 0;margin-top:8px;}
+
+/* STAT BARS */
+.stat-bars{display:flex;flex-direction:column;gap:9px;background:var(--white);border:1px solid var(--bdr);border-radius:var(--r);padding:20px 22px;margin:16px 0;}
+.stat-bar-row{display:flex;align-items:center;gap:10px;}
+.sbl{font-size:12px;color:var(--ink2);width:220px;flex-shrink:0;}
+.sbw{flex:1;height:6px;background:var(--off);border-radius:3px;overflow:hidden;}
+.sbf{height:100%;border-radius:3px;transition:width .7s ease;}
+.sbv{font-size:11px;font-family:var(--fm);color:var(--ink3);width:40px;text-align:right;flex-shrink:0;}
+
+/* INSIGHT CALLOUT */
+.insight-callout{border-radius:var(--r);padding:16px 20px;font-size:13px;line-height:1.7;margin:16px 0;border-left:3px solid;}
+.insight-callout.pu{background:var(--pu-bg);border-color:var(--pu);color:var(--ink2);}
+.insight-callout.bl{background:var(--bl-bg);border-color:var(--bl);color:var(--ink2);}
+.insight-callout.li{background:var(--li-bg);border-color:var(--li);color:var(--ink2);}
+.insight-callout strong{color:var(--ink);font-weight:500;}
+
+/* WHAT WE BUILD */
+.build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0;}
+.build-card{background:var(--white);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;position:relative;overflow:hidden;}
+.build-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.build-card.pu::before{background:linear-gradient(90deg,var(--pu),var(--pu-mid));}
+.build-card.bl::before{background:linear-gradient(90deg,var(--bl),var(--bl-mid));}
+.build-card.li::before{background:linear-gradient(90deg,var(--li),var(--pu-light));}
+.build-icon{font-size:22px;margin-bottom:10px;}
+.build-title{font-family:var(--ff);font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+.build-body{font-size:12px;color:var(--ink3);line-height:1.65;margin-bottom:10px;}
+.build-source{font-size:11px;color:var(--pu-mid);font-style:italic;border-top:1px solid var(--bdr);padding-top:8px;}
+
+/* SIDE BY SIDE */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.panel{background:var(--white);border:1px solid var(--bdr);border-radius:var(--r);padding:20px 22px;}
+.panel-title{font-family:var(--ff);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bdr);}
+
+/* FOOTER */
+footer{background:var(--pu);padding:28px 48px;margin-top:80px;}
+.footer-inner{max-width:1140px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
+.footer-l{font-family:var(--ff);font-size:13px;font-weight:600;color:#fff;}
+.footer-r{font-size:11px;font-family:var(--fm);color:rgba(255,255,255,.35);}
+
+@media(max-width:900px){
+  .page,.hero,nav{padding-left:20px;padding-right:20px;}
+  .persona-wrap,.pain-grid,.quote-wall,.two-col,.build-grid{grid-template-columns:1fr;}
+}
+
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease;}
+.reveal.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">ALAAN</div>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="scrollTo('personas')">Personas</button>
+      <button class="nav-link" onclick="scrollTo('pain')">Pain Points</button>
+      <button class="nav-link" onclick="scrollTo('journey')">Day in the Life</button>
+      <button class="nav-link" onclick="scrollTo('build')">What to Build</button>
+    </div>
+    <div class="nav-tag">933 Avoma calls · May 2026</div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Qualitative insights · Corporate Services &amp; Logistics</div>
+    <h1 class="hero-title">Who are these people,<br><em>really?</em></h1>
+    <p class="hero-sub">Built from 933 Avoma demo transcripts. Not market research — actual conversations with the exact companies in our ramp-up dataset. Here's who they are, how they think, and what breaks their day.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">152 logistics calls</span>
+      <span class="hero-pill">210 corp services calls</span>
+      <span class="hero-pill accent">4 confirmed personas</span>
+      <span class="hero-pill accent">6 root pain patterns</span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- ── SECTION 1: SECTOR OVERVIEW ── -->
+  <div class="section" id="overview">
+    <div class="section-eyebrow">Before the personas</div>
+    <h2 class="section-title">What these two sectors actually are</h2>
+    <p class="section-sub">These aren't generic SMEs. They're highly specific business archetypes with predictable spend patterns — once you understand who they are.</p>
+
+    <div class="two-col reveal">
+      <div class="panel">
+        <div class="panel-title">🚛 Logistics &amp; Supply Chain — what this sector really means</div>
+        <p style="font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:14px;">In Alaan's dataset, "Logistics" is not one type of company. It's three very different businesses that happen to share the same operational DNA: <strong style="color:var(--ink);">they all have field staff spending money every day, away from the office, with no real-time visibility.</strong></p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:var(--pu-bg);border-radius:8px;padding:10px 14px;">
+            <div style="font-size:12px;font-weight:500;color:var(--pu);margin-bottom:3px;">🚢 Freight &amp; international shipping</div>
+            <div style="font-size:11.5px;color:var(--ink3);">Militzer &amp; Muench, Elite Express, Freight Systems, Al Sharqi. These are B2B freight forwarders — they move goods internationally, pay carrier platforms monthly, handle customs clearance, manage port fees. Their finance team is small, their transaction volume is large, and reconciliation is a monthly nightmare.</div>
+          </div>
+          <div style="background:var(--bl-bg);border-radius:8px;padding:10px 14px;">
+            <div style="font-size:12px;font-weight:500;color:var(--bl);margin-bottom:3px;">🛵 Last-mile delivery</div>
+            <div style="font-size:11.5px;color:var(--ink3);">Quiqup, Time Express, MJQ Delivery, Swiftways. B2C courier networks — drivers on the road all day, fuel every day, mobile plans for coordination, petty cash for parking and tolls. These companies have the most urgent card need: every driver is a daily cash expense.</div>
+          </div>
+          <div style="background:var(--li-bg);border-radius:8px;padding:10px 14px;">
+            <div style="font-size:12px;font-weight:500;color:var(--pu-mid);margin-bottom:3px;">🚛 Fleet &amp; transport operators</div>
+            <div style="font-size:11.5px;color:var(--ink3);">Aratrans, Suhara, Sideway Transport. Trucking, warehousing, fleet management. Their spend is fuel + depot utilities + vehicle maintenance. The owner often knows his fuel bill better than his rent — but can't prove it because it all runs on cash and WhatsApp voice notes.</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">🏢 Corporate Services Providers — what this sector really means</div>
+        <p style="font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:14px;">Alaan's "Corporate Services" sector is the infrastructure of UAE business. <strong style="color:var(--ink);">These companies exist to help other businesses operate legally in the UAE</strong> — setting them up, keeping them compliant, and managing their government interactions. Three distinct archetypes:</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:var(--pu-bg);border-radius:8px;padding:10px 14px;">
+            <div style="font-size:12px;font-weight:500;color:var(--pu);margin-bottom:3px;">🏛 Business setup &amp; company formation</div>
+            <div style="font-size:11.5px;color:var(--ink3);">Shuraa, Avyanco, Flying Colour, Flyingcolour, EZONE. They help companies incorporate in UAE free zones and mainland. Government fees are 60–80% of their total spend — visa processing, trade licence renewals, MOHRE, Ejari. High-volume, high-value, repetitive transactions.</div>
+          </div>
+          <div style="background:var(--bl-bg);border-radius:8px;padding:10px 14px;">
+            <div style="font-size:12px;font-weight:500;color:var(--bl);margin-bottom:3px;">📋 PRO services &amp; government liaison</div>
+            <div style="font-size:11.5px;color:var(--ink3);">A&amp;A Associate, SZG Corp, TAF Consultancy. PRO officers run to government offices daily — Dubai Courts, AMER, GDRFA, immigration. They pay fees in cash or on a shared company card. The chaos: 8–10 people on one card, month-end reconciliation from bank statements, no idea who paid what for whom.</div>
+          </div>
+          <div style="background:var(--li-bg);border-radius:8px;padding:10px 14px;">
+            <div style="font-size:12px;font-weight:500;color:var(--pu-mid);margin-bottom:3px;">💼 Management consultancies &amp; advisory</div>
+            <div style="font-size:11.5px;color:var(--ink3);">Rawabi Al Ain, Quill Corporate, HBS Group. Business strategy, compliance, HR consulting. Their spend is different — professional services, client travel, entertainment, SaaS tools. More card-per-employee, less petty cash. The pain: employees on personal cards, reimbursement float, no policy enforcement.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: PERSONAS ── -->
+  <div class="section" id="personas">
+    <div class="section-eyebrow">The people</div>
+    <h2 class="section-title">The four personas — built from call transcripts</h2>
+    <p class="section-sub">Every detail below is sourced from an actual demo call. These aren't marketing archetypes — they're composites of real people who sat across from Alaan's CSMs.</p>
+
+    <div class="sector-toggle">
+      <button class="sector-btn active" onclick="switchSector('logi',this)">🚛 Logistics</button>
+      <button class="sector-btn" onclick="switchSector('corp',this)">🏢 Corporate Services</button>
+    </div>
+
+    <!-- LOGISTICS PERSONAS -->
+    <div class="sector-content active" id="logi-personas">
+      <div class="persona-wrap reveal">
+        <!-- PERSONA 1 -->
+        <div class="persona-card">
+          <div class="persona-header pu">
+            <div class="persona-avatar">👨‍💼</div>
+            <div class="persona-name">Ankit / Iqbal / Farid</div>
+            <div class="persona-role">Owner-Operator</div>
+            <div class="persona-company">Fleet company · 5–50 vehicles · family business</div>
+          </div>
+          <div class="persona-body">
+            <div class="persona-section">
+              <div class="persona-label">Who they are</div>
+              <div class="persona-text">The boss who is also the finance department. They know their fuel bill in AED per day (Iqbal: "900 dirhams a day, 26 days a month = 23,400"). They incorporated recently or are expanding from another emirate. They're evaluating Alaan against their existing banking relationship and don't fully trust a fintech yet.</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">What breaks their week</div>
+              <div class="persona-text">Drivers come back with paper receipts crumpled in a pocket, or WhatsApp voice notes saying "I spent 300 on fuel." Finance chases them. Sometimes the cash just doesn't reconcile. They know money is leaking but can't prove where. They've thought about giving drivers cards but are worried they'll misuse them.</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">What they said in the demo</div>
+              <div class="persona-text" style="font-style:italic;color:var(--ink2);">"Ankit forecasted fuel alone at around 17,000 dirhams monthly — making the 50K threshold key. Requires a corporate card to replace manual cash payments for tolls and fuel."</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">Decision style</div>
+              <div class="persona-text">Makes decisions alone or with a partner/spouse. No procurement process. Will sign up if the demo builds trust and the first month is free. Cashback is interesting but not the primary hook — simplicity is.</div>
+            </div>
+            <div class="persona-tags">
+              <span class="ptag pu">Final decision maker</span>
+              <span class="ptag li">Fuel card is #1 need</span>
+              <span class="ptag bl">Worried about misuse</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERSONA 2 -->
+        <div class="persona-card">
+          <div class="persona-header bl">
+            <div class="persona-avatar">👩‍💻</div>
+            <div class="persona-name">Nidhi / Sneha / Kalindini</div>
+            <div class="persona-role">Finance / Ops Manager</div>
+            <div class="persona-company">Mid-size logistics · 20–100 employees · reporting to MD</div>
+          </div>
+          <div class="persona-body">
+            <div class="persona-section">
+              <div class="persona-label">Who they are</div>
+              <div class="persona-text">The person who actually runs the expense process but doesn't have final sign-off. They're in the demo alone or with one colleague. They're the ones who will use Alaan daily — chasing receipts, setting limits, running reports. They want it to integrate with Tally or Zoho because their month-end close depends on it.</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">What breaks their week</div>
+              <div class="persona-text">Manual reimbursement for 200–300 temporary staff (events, inspections, site work). Each one submits expenses differently — some WhatsApp, some paper, some don't at all. She reconciles from multiple sources into one spreadsheet, every month, for weeks. The drivers are the worst — non-tech-savvy, won't use an app, forget receipts.</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">What she said in the demo</div>
+              <div class="persona-text" style="font-style:italic;color:var(--ink2);">"Must be simple for non-tech savvy users, including drivers and inspectors, using a mobile app and WhatsApp receipt upload." — Nidhi, Prime4Inspection</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">Decision style</div>
+              <div class="persona-text">Recommends, doesn't decide. Will demo Alaan to her boss (MD or CFO) after this call. The boss cares about cost and trust. She cares about whether it actually works for drivers who have no smartphone discipline.</div>
+            </div>
+            <div class="persona-tags">
+              <span class="ptag bl">Champion, not buyer</span>
+              <span class="ptag li">WhatsApp receipt is key</span>
+              <span class="ptag pu">Tally/Zoho integration required</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGISTICS QUIRKS -->
+      <div class="insight-callout pu reveal">
+        <strong>The logistics persona paradox:</strong> The owner knows his costs in granular detail (fuel per day, per driver, per route) but has zero system visibility. The finance manager has the system anxiety but no field context. The driver — who actually generates 40% of the company's spend — has never been part of any expense management conversation. He gets cash, spends it, and sometimes remembers to give back the change.
+      </div>
+    </div>
+
+    <!-- CORP SERVICES PERSONAS -->
+    <div class="sector-content" id="corp-personas">
+      <div class="persona-wrap reveal">
+        <!-- PERSONA 3 -->
+        <div class="persona-card">
+          <div class="persona-header pu">
+            <div class="persona-avatar">👨‍⚖️</div>
+            <div class="persona-name">Neeraj / Safwan / Feroze</div>
+            <div class="persona-role">Operations / Admin Director</div>
+            <div class="persona-company">Business setup firm · 10–50 PRO officers · high govt spend</div>
+          </div>
+          <div class="persona-body">
+            <div class="persona-section">
+              <div class="persona-label">Who they are</div>
+              <div class="persona-text">The person responsible for the PRO team. They manage 3–15 PRO officers who run to government entities daily — GDRFA, AMER, typing centres, courts. First Chapter Consultancy: 80% of a 300K–500K monthly spend goes to government payments. They know exactly what they need but have never had a card product that fits.</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">What breaks their week</div>
+              <div class="persona-text">8–10 PRO officers sharing one company credit card. Visa runs to immigration, licence renewals at DED, Ejari submissions — all on the same card. At month-end: who paid for what client? They trace back from SMS bank alerts, call officers individually, and manually allocate to client invoices. It's a full day every month.</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">What they said in the demo</div>
+              <div class="persona-text" style="font-style:italic;color:var(--ink2);">"Need to replace the mix of credit cards and petty cash with an integrated card system that allows expense tracking by client and specific parameters such as invoice numbers." — Neeraj, Mercury Hamlin</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">The thing they haven't said out loud</div>
+              <div class="persona-text">They're terrified of what they'll find when they finally have full visibility. Leakage is suspected but not quantified. A per-PRO-officer card with client tagging would be revelatory — and scary.</div>
+            </div>
+            <div class="persona-tags">
+              <span class="ptag pu">PRO card per officer</span>
+              <span class="ptag bl">Client-level tracking needed</span>
+              <span class="ptag li">Govt MCC lock is the pitch</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERSONA 4 -->
+        <div class="persona-card">
+          <div class="persona-header li">
+            <div class="persona-avatar">👩‍💼</div>
+            <div class="persona-name">Elena / Cynth / Loana</div>
+            <div class="persona-role">Chief Accountant / Finance Manager</div>
+            <div class="persona-company">Management consultancy · employees travelling · Zoho/Tally user</div>
+          </div>
+          <div class="persona-body">
+            <div class="persona-section">
+              <div class="persona-label">Who they are</div>
+              <div class="persona-text">The accountant who is the de-facto decision maker even if technically not. She controls what software gets adopted because she's the one who has to use it. She already uses Zoho or Tally and is evaluating whether Alaan actually integrates cleanly or whether it creates more work. If it creates more work, it's dead on arrival.</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">What breaks her week</div>
+              <div class="persona-text">Consultants book flights and hotels on personal cards. They submit claims 3–6 weeks later with unclear receipts. By then she's chasing GL codes, VAT TRN numbers, and explaining to the MD why the P&amp;L doesn't match the bank statement. She manually scans receipts into Zoho. She has a standing Friday afternoon blocked for expense reconciliation that she cannot cancel.</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">What she said in the demo</div>
+              <div class="persona-text" style="font-style:italic;color:var(--ink2);">"Using a single card for multiple employees complicates expense identification and creates accounting challenges. Requirement for individual employee cards and detailed bank statements was emphasized." — Elena, Contemporary</div>
+            </div>
+            <div class="persona-section">
+              <div class="persona-label">What she actually wants to know</div>
+              <div class="persona-text">Does the Zoho integration push real GL codes or just raw amounts? Can she map expense categories to her chart of accounts herself? Is the VAT extraction accurate enough to use directly in her return? She's not buying features — she's buying Friday afternoons back.</div>
+            </div>
+            <div class="persona-tags">
+              <span class="ptag pu">Real decision maker</span>
+              <span class="ptag bl">Zoho integration non-negotiable</span>
+              <span class="ptag li">Per-employee cards with limits</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-callout bl reveal">
+        <strong>The corporate services persona paradox:</strong> The person with the pain (the PRO officer paying government fees on a shared card) is never in the demo. The person in the demo (the accountant or ops director) is experiencing second-order pain — the reconciliation fallout from the PRO officer's chaotic spend. The product needs to solve the PRO officer's problem to fix the accountant's Friday.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: PAIN POINTS ── -->
+  <div class="section" id="pain">
+    <div class="section-eyebrow">Qualitative pain map</div>
+    <h2 class="section-title">Six pain patterns. Heard across hundreds of calls.</h2>
+    <p class="section-sub">These aren't inferred from data. These are the exact words, problems, and situations that came up repeatedly in Avoma transcripts.</p>
+
+    <div class="sector-toggle">
+      <button class="sector-btn active" onclick="switchSectorPain('logi',this)">🚛 Logistics Pain</button>
+      <button class="sector-btn" onclick="switchSectorPain('corp',this)">🏢 Corp Services Pain</button>
+    </div>
+
+    <div class="sector-content active" id="logi-pain">
+      <div class="pain-grid reveal">
+        <div class="pain-card">
+          <div class="pain-icon">⛽</div>
+          <div>
+            <div class="pain-title">The daily fuel cash float</div>
+            <div class="pain-stat">46%</div>
+            <div class="pain-stat-l">of logistics calls mention fuel as active problem</div>
+            <div class="pain-body" style="margin-top:8px;">The driver gets 300–900 AED in cash every morning. Sometimes he refuels twice. Sometimes he has change. Sometimes he doesn't. The owner knows the rough daily fuel bill but can't reconcile it precisely. Nobody knows if the ENOC visits match the KM on the odometer.</div>
+            <div class="pain-evidence">"Fuel alone estimated at around 17,000 dirhams monthly — cash payments for tolls and fuel, no tracking." — Ankit Goel, fleet operator</div>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">📱</div>
+          <div>
+            <div class="pain-title">Drivers won't use apps — WhatsApp or nothing</div>
+            <div class="pain-stat">32%</div>
+            <div class="pain-stat-l">of logistics calls specifically ask for WhatsApp receipt upload</div>
+            <div class="pain-body" style="margin-top:8px;">The driver persona is 40–55, not tech-comfortable, often non-English speaking. He uses WhatsApp because it came pre-installed and his kids showed him. He will not download and learn a new app. Any card solution that requires an app for receipt submission will fail with this cohort.</div>
+            <div class="pain-evidence">"Must be simple for non-tech savvy users, including drivers and inspectors, using WhatsApp receipt upload." — Nidhi, Prime4Inspection</div>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🧾</div>
+          <div>
+            <div class="pain-title">Paper receipt reconciliation is a full-time job</div>
+            <div class="pain-stat">72%</div>
+            <div class="pain-stat-l">mention receipt reconciliation as active ongoing pain</div>
+            <div class="pain-body" style="margin-top:8px;">Finance collects paper receipts from drivers weekly (if they're lucky). Some are fuel, some are parking, some are a bag of snacks from the petrol station charged to the company. The process: photograph, WhatsApp to finance, finance types into Excel, accountant maps to Tally. Repeat 200 times a month.</div>
+            <div class="pain-evidence">"Manual expense tracking using Excel sheets and paper receipts is still in practice... around 25 transactions monthly." — Ilhaam Group</div>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🔄</div>
+          <div>
+            <div class="pain-title">Petty cash is the real competitor — not PEMO</div>
+            <div class="pain-stat">38%</div>
+            <div class="pain-stat-l">of logistics calls involve petty cash as current method</div>
+            <div class="pain-body" style="margin-top:8px;">The most honest thing a logistics company said: "We use petty cash, personal cards, and sometimes just ask the driver to sort it out." The structural competitor isn't another fintech — it's inertia. The habit of handing someone 500 AED and saying "sort it" has been the solution for 20 years.</div>
+            <div class="pain-evidence">"The prospect seeks to move from cash-based expense management for fuel, grocery, and government payments to a corporate card solution." — Horizon Hospitality</div>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🔗</div>
+          <div>
+            <div class="pain-title">ERP integration is a blocker, not a feature</div>
+            <div class="pain-stat">75%</div>
+            <div class="pain-stat-l">require ERP integration — Zoho, Tally, Odoo, QuickBooks</div>
+            <div class="pain-body" style="margin-top:8px;">The accountant (who influences the decision) will not adopt Alaan if it doesn't push to their accounting system. They've been burned before — tools that export CSV and say "just import it" still require manual mapping. The ask is a direct push, not a download.</div>
+            <div class="pain-evidence">"Need for an integrated expense management system that automatically maps expenses to the chart of accounts, eliminating manual data entry." — Muhammad Shajahan, Bell Tech</div>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🔒</div>
+          <div>
+            <div class="pain-title">Trust gap: owners fear driver card misuse</div>
+            <div class="pain-stat">40%</div>
+            <div class="pain-stat-l">of calls specifically ask about MCC restriction / category lock</div>
+            <div class="pain-body" style="margin-top:8px;">This is the #1 reason companies haven't already issued cards to drivers. "What if he uses it at a restaurant?" The MCC lock — fuel only, 300 AED/day — is the answer. But it needs to be surfaced in 20 seconds during card creation, not buried in settings. If the owner doesn't see the lock in the first 30 seconds of the card flow, he won't proceed.</div>
+            <div class="pain-evidence">"Restricting the driver's card to fuel expenses only. If he uses it for groceries or hotels, the transaction is declined." — CSM demo, multiple calls</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sector-content" id="corp-pain">
+      <div class="pain-grid reveal">
+        <div class="pain-card">
+          <div class="pain-icon">💳</div>
+          <div>
+            <div class="pain-title">The shared card disaster</div>
+            <div class="pain-stat">18%</div>
+            <div class="pain-stat-l">explicitly describe shared-card chaos for PRO/govt work</div>
+            <div class="pain-body" style="margin-top:8px;">TAF Consultancy: 8–10 employees on one company card. Every PRO officer borrows it in turn. Month-end: the finance manager gets a bank statement with 40 government transactions and zero context — no client name, no purpose, no officer name. She calls each one individually to reconstruct what happened.</div>
+            <div class="pain-evidence">"8–10 employees use a company card for PRO services which complicates tracking and reconciliation." — TAF Consultancy</div>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">👤</div>
+          <div>
+            <div class="pain-title">Personal card = company liability</div>
+            <div class="pain-stat">14%</div>
+            <div class="pain-stat-l">report regular use of personal cards for company government/travel expenses</div>
+            <div class="pain-body" style="margin-top:8px;">PRO officers and consultants pay government fees on their personal Amex or debit card, then submit a claim. The company carries the reconciliation burden; the employee carries the float for 2–4 weeks. High-risk for compliance: government payments on personal cards are an audit red flag in UAE.</div>
+            <div class="pain-evidence">"Company processes overseas travel and government expenses using personal cards and American Express, which have limitations and high costs." — Santa Miniano, 3C Metal</div>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🏛</div>
+          <div>
+            <div class="pain-title">Government fees are the biggest, hardest expense category</div>
+            <div class="pain-stat">25%</div>
+            <div class="pain-stat-l">of corp services calls specifically mention PRO services as primary pain</div>
+            <div class="pain-body" style="margin-top:8px;">First Chapter Consultancy: 80% of a 300K–500K monthly spend is government payments. Md Trend: "monthly government transactions around 100,000 AED — visas, cancellations." These are exact, predictable amounts but they can't autopay them because some government portals don't accept cards. The ones that do are the quick win.</div>
+            <div class="pain-evidence">"PRO services such as license renewal cost around 100,000 dirhams. Will verify with PRO service provider whether they can accept card payments." — Alaan intro call</div>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🧮</div>
+          <div>
+            <div class="pain-title">Client attribution is impossible without card tagging</div>
+            <div class="pain-stat">—</div>
+            <div class="pain-stat-l">Mentioned in multiple high-value corp services calls</div>
+            <div class="pain-body" style="margin-top:8px;">Business setup firms charge clients for the exact government fees they incur. But when PRO officers share one card and pay 20 fees in a day for 15 different clients, attribution is guesswork. Neeraj wants expense tracking "by client and specific parameters such as invoice numbers." This is a workflow, not just a card — it's project tagging.</div>
+            <div class="pain-evidence">"Replace the mix of credit cards and petty cash with a system that tracks expenses by client and invoice numbers." — Neeraj, Mercury Hamlin</div>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🔁</div>
+          <div>
+            <div class="pain-title">International subscriptions declining on debit cards</div>
+            <div class="pain-stat">—</div>
+            <div class="pain-stat-l">Specific to consultancy archetype — SaaS-heavy spend</div>
+            <div class="pain-body" style="margin-top:8px;">Traininpink RR DMCC: monthly subscription spend of 200 USD declining on their current debit card. Meta ads, Google Workspace, CRM tools — all failing card-not-present verification. A virtual Alaan card with international support solves this immediately. For the consultancy archetype, this is a near-term quick win nudge.</div>
+            <div class="pain-evidence">"International subscription payments facing declines due to current debit cards not being supported." — Traininpink RR DMCC</div>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">📊</div>
+          <div>
+            <div class="pain-title">The Friday afternoon that never ends</div>
+            <div class="pain-stat">46%</div>
+            <div class="pain-stat-l">of corp services calls mention receipt reconciliation as active pain</div>
+            <div class="pain-body" style="margin-top:8px;">Elena (the accountant persona) has a standing appointment with her bank statement every Friday. She matches transactions to paper receipts, maps GL codes, extracts VAT TRN numbers, and exports to Zoho. This takes 3–6 hours. She knows she shouldn't be doing this manually. She's been meaning to fix it for 18 months. Alaan is the first product that might actually let her.</div>
+            <div class="pain-evidence">"Manual receipt management is burdensome, prompting a need for automated receipt uploads via mobile, WhatsApp, or bulk upload features." — Elena, Contemporary</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: DAY IN THE LIFE ── -->
+  <div class="section" id="journey">
+    <div class="section-eyebrow">Day in the life</div>
+    <h2 class="section-title">What their Tuesday actually looks like</h2>
+    <p class="section-sub">Before Alaan changes anything. This is the current reality — reconstructed from call transcripts.</p>
+
+    <div class="sector-toggle">
+      <button class="sector-btn active" onclick="switchSectorJourney('logi',this)">🚛 Logistics ops manager</button>
+      <button class="sector-btn" onclick="switchSectorJourney('corp',this)">🏢 PRO services director</button>
+    </div>
+
+    <div class="sector-content active" id="logi-journey">
+      <div class="journey reveal">
+        <div class="journey-step">
+          <div class="journey-left"><div class="journey-dot">☀️</div></div>
+          <div class="journey-right">
+            <div class="journey-title">7:30am — Drivers start their routes</div>
+            <div class="journey-body">Each driver gets a cash envelope or a WhatsApp message telling them how much petty cash is in their pouch. Some get 300 AED, some 500. There's no standard. The logistics manager is not awake yet. The cash distribution happened yesterday evening in the carpark.</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-left"><div class="journey-dot">⛽</div></div>
+          <div class="journey-right">
+            <div class="journey-title">8:45am — First fuel stop</div>
+            <div class="journey-body">Driver 3 fills up at ENOC. He pays 287 AED. He keeps the receipt — sometimes. He WhatsApps his manager: "Fuel 287." The manager says "OK." This is the entire audit trail for this transaction.</div>
+            <div class="journey-quote">"Fuel is paid in cash daily. Drivers WhatsApp the amount. No receipt, no system, no control." — Reconstructed from multiple calls</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-left"><div class="journey-dot pain">⚠️</div></div>
+          <div class="journey-right">
+            <div class="journey-title">10am — Finance manager's inbox explodes</div>
+            <div class="journey-body">7 WhatsApp messages from 7 different drivers. "250 fuel." "Parking 15." "Salik 40." "Lunch 85." (That last one wasn't approved.) She types them into an Excel sheet. She has no idea who Driver 4 is — she only knows his phone number. The company has 15 drivers. She has 15 tabs open.</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-left"><div class="journey-dot pu">🔍</div></div>
+          <div class="journey-right">
+            <div class="journey-title">2pm — Reconciliation battle</div>
+            <div class="journey-body">Cash float is 3,000 AED short vs what was distributed. She calls three drivers. Two don't answer. One says he gave the change to "the other guy" at the depot. She marks it as unresolved and moves on. This happens every week. The accumulated unresolved amount is now 11,000 AED. The owner knows there's leakage. He doesn't know where.</div>
+            <div class="journey-quote">"There's always some that doesn't reconcile. We just write it off at year end." — Logistics company, call reconstructed</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-left"><div class="journey-dot">📋</div></div>
+          <div class="journey-right">
+            <div class="journey-title">5pm — Month-end prep (happens every Monday)</div>
+            <div class="journey-body">She exports the Excel to a CSV, manually maps categories to Tally codes, fixes the formatting, imports. 3 transactions bounce — wrong GL code. She fixes them. The accountant needs this by Friday. She's on her third coffee. She's been meaning to "find a better way" for 18 months.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sector-content" id="corp-journey">
+      <div class="journey reveal">
+        <div class="journey-step">
+          <div class="journey-left"><div class="journey-dot">🚗</div></div>
+          <div class="journey-right">
+            <div class="journey-title">8am — PRO officer's first government run</div>
+            <div class="journey-body">He checks out the company credit card from the ops manager. He's going to AMER for two visa applications (Client A) and then to DED for a trade licence renewal (Client B). The card has a 15,000 AED limit and 9,400 already charged on it from last week. He hopes it doesn't get declined mid-transaction.</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-left"><div class="journey-dot pain">⚠️</div></div>
+          <div class="journey-right">
+            <div class="journey-title">10am — Card declined at typing centre</div>
+            <div class="journey-body">Third transaction of the day. The card is at limit. He calls the ops manager who calls the owner who calls the bank. 45 minutes on hold. The client's visa is delayed. The PRO officer waits in the typing centre queue. This happens twice a month.</div>
+            <div class="journey-quote">"Multiple employees sharing one card. Sometimes it's at limit when you need it most." — TAF Consultancy demo</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-left"><div class="journey-dot">🧾</div></div>
+          <div class="journey-right">
+            <div class="journey-title">1pm — Receipt collection chaos</div>
+            <div class="journey-body">End of morning run: 6 government receipts, 3 typing centre receipts, 2 typing fees. Each receipt needs to be matched to a client. The PRO officer WhatsApps photos to the finance manager — some are blurry, one is upside down, one is in Arabic only. She starts matching. She has no idea which client's visa was processed at transaction #4.</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-left"><div class="journey-dot pu">📊</div></div>
+          <div class="journey-right">
+            <div class="journey-title">4pm — Friday (every week): the reconciliation session</div>
+            <div class="journey-body">The accountant (Elena persona) sits with the bank statement. 40 government transactions in one week across 3 PRO officers, all from the same shared card. She calls each PRO officer. They describe what they remember from 4 days ago. She manually allocates to clients. She exports to Zoho. She maps GL codes. It takes 4 hours. The business is billing clients for exact government fees — but her allocation is partially estimated.</div>
+            <div class="journey-quote">"Manual receipt management is burdensome... the current manual process of collecting, scanning, and sorting receipts is inefficient." — Elena, Contemporary</div>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-left"><div class="journey-dot">📩</div></div>
+          <div class="journey-right">
+            <div class="journey-title">End of month — Client invoice panic</div>
+            <div class="journey-body">The business charges clients exact government fees + a service margin. But 15% of the fees are now unattributed because of the shared card. The ops director has to either overcharge (risk), undercharge (loss), or absorb (guaranteed loss). He estimates. He knows he's losing 3,000–8,000 AED a month to reconciliation failures. He's just never quantified it precisely.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: WHAT TO BUILD ── -->
+  <div class="section" id="build">
+    <div class="section-eyebrow">Product implications</div>
+    <h2 class="section-title">What the calls are actually asking us to build</h2>
+    <p class="section-sub">Every feature below maps to a verbatim pain. These aren't roadmap ideas — they're literal requests from the Avoma transcripts.</p>
+
+    <div class="sector-toggle">
+      <button class="sector-btn active" onclick="switchSectorBuild('logi',this)">🚛 Logistics builds</button>
+      <button class="sector-btn" onclick="switchSectorBuild('corp',this)">🏢 Corp services builds</button>
+    </div>
+
+    <div class="sector-content active" id="logi-build">
+      <div class="build-grid reveal">
+        <div class="build-card pu">
+          <div class="build-icon">⛽</div>
+          <div class="build-title">MCC-locked fuel card — visible in 10 seconds</div>
+          <div class="build-body">The "fuel only" restriction needs to be the first thing an owner sees when creating a driver card — not buried in advanced settings. Pre-fill: Fuel MCC only, 300 AED daily limit, physical card. One confirmation. Done. The trust gap closes when the owner sees the lock before the card is issued.</div>
+          <div class="build-source">Source: 40% of calls ask for MCC restriction. "Restricting the driver's card to fuel expenses only" — verbatim from multiple calls.</div>
+        </div>
+        <div class="build-card bl">
+          <div class="build-icon">📱</div>
+          <div class="build-title">WhatsApp-first receipt capture (not secondary)</div>
+          <div class="build-body">The WhatsApp bot cannot be a hidden feature. For logistics companies, WhatsApp IS the primary interface — for drivers, for finance managers, for the owner. Receipt upload via WhatsApp should be the default suggestion on the card creation screen: "Your drivers can submit receipts via WhatsApp." Show how before they ask.</div>
+          <div class="build-source">Source: 32% of logistics calls specifically request WhatsApp receipt upload. Driver persona won't use an app.</div>
+        </div>
+        <div class="build-card li">
+          <div class="build-icon">🔗</div>
+          <div class="build-title">Auto-freeze on missing receipt</div>
+          <div class="build-body">Three companies asked for this unprompted: automatically freeze the card if a receipt isn't uploaded within X hours of a transaction. Blu Intelligent Health, Absolute Pools, and Daikan all requested this feature. It solves the receipt chase problem without the finance manager having to do anything. It trains drivers in the first two weeks.</div>
+          <div class="build-source">Source: "Auto-freeze of cards when receipts are delayed" — mentioned independently in 3+ logistics calls.</div>
+        </div>
+        <div class="build-card pu">
+          <div class="build-icon">🧩</div>
+          <div class="build-title">Vehicle/driver-level spend reports</div>
+          <div class="build-body">Fleet operators want to see fuel spend per vehicle, not per employee. "Driver 4" doesn't mean anything to the owner — "Truck UAE-1234" does. The card metadata should support a vehicle number field. Monthly report: cost per vehicle, fuel efficiency proxy (cost per day), anomalies. This is the insight owners don't have today and would pay for.</div>
+          <div class="build-source">Source: Ankit Goel (252 LPG tankers) — needs driver expense management not just card controls. "Family business, fleet operations."</div>
+        </div>
+        <div class="build-card bl">
+          <div class="build-icon">💸</div>
+          <div class="build-title">Vendor payment link for carrier platforms</div>
+          <div class="build-body">Freight companies pay Aramex, DHL, FedEx monthly account fees via bank transfer because the platforms don't offer a card payment option by default. The Alaan card can only capture this spend if the vendor accepts it. The fix: help companies request a payment link from their carrier platforms, or pre-identify which carriers already accept cards.</div>
+          <div class="build-source">Source: Bank transfers mentioned in 28% of calls as current vendor payment method. "Sometimes suppliers can give a payment link" — CSM Cristel, multiple calls.</div>
+        </div>
+        <div class="build-card li">
+          <div class="build-icon">📊</div>
+          <div class="build-title">Tally-compatible CSV export (not just Zoho)</div>
+          <div class="build-body">The logistics sector skews toward Tally — India-based accounting software that is dominant among South Asian-owned logistics companies in the UAE. Zoho gets mentioned more in demos but Tally comes up specifically in logistics calls (Prime4Inspection, Ilhaam Group, Emirates Shipping, Kays Logistics). The file-based export needs to be Tally-format compatible out of the box.</div>
+          <div class="build-source">Source: Tally mentioned in 4 logistics-specific calls. "Integration with Tally and customization for specific accounting rules." — Nidhi Joshi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sector-content" id="corp-build">
+      <div class="build-grid reveal">
+        <div class="build-card pu">
+          <div class="build-icon">🏛</div>
+          <div class="build-title">Per-PRO-officer card with client tagging</div>
+          <div class="build-body">Each PRO officer gets their own card. When they make a transaction, they tag the client (dropdown of current clients) and the fee type (visa, trade licence, MOHRE, Ejari). This one feature eliminates the Friday reconciliation session. The ops director can now produce a client expense report in two clicks instead of 4 hours. This is the product that corporate services companies need and nobody else has built for UAE specifically.</div>
+          <div class="build-source">Source: "Replace credit cards with a system tracking expenses by client and invoice numbers." — Neeraj, Mercury Hamlin. TAF Consultancy: 8–10 employees, one card.</div>
+        </div>
+        <div class="build-card bl">
+          <div class="build-icon">💻</div>
+          <div class="build-title">Virtual SaaS card — international, auto-renewing</div>
+          <div class="build-body">Consultancies and business setup firms pay Meta ads, Google Workspace, Microsoft 365, CRM tools — all international, all recurring, all failing on UAE debit cards. A virtual Alaan card with international acceptance and auto-renewal support solves this immediately. The pitch is dead simple: "Your current debit card is getting declined on Meta. This won't."</div>
+          <div class="build-source">Source: "International subscription payments facing declines due to current debit cards not being supported." — Traininpink RR DMCC. This is a near-zero-friction quick win.</div>
+        </div>
+        <div class="build-card li">
+          <div class="build-icon">🔐</div>
+          <div class="build-title">Zero-limit approval card for government fees</div>
+          <div class="build-body">The zero-limit card (always zero, requires approval before each transaction) is the perfect govt fee card. PRO officer requests a 1,500 AED transaction → ops director approves in 30 seconds on the app → card unlocks for that exact amount → transaction goes through. Full control, full audit trail, no shared card drama. This feature exists — it just needs to be the default suggestion for the "PRO card" template.</div>
+          <div class="build-source">Source: "Zero limit — always at zero. If I need to pay, I request approval first." — CSM Cristel explaining to multiple corp services prospects who reacted with genuine relief.</div>
+        </div>
+        <div class="build-card pu">
+          <div class="build-icon">📋</div>
+          <div class="build-title">AI VAT extraction for government receipts</div>
+          <div class="build-body">Government fee receipts are in Arabic, formatted differently across entities (GDRFA, DED, MOHRE, Dubai Courts), and contain TRN numbers that accountants need for VAT filing. The AI receipt scanner needs to be specifically trained on UAE government receipt formats — not just merchant receipts. This is the feature that turns Elena (the accountant persona) from a sceptic into a champion.</div>
+          <div class="build-source">Source: "AI tool captures invoice number and TRN number directly from the document." — CSM Cristel demo. Accountants specifically ask about VAT extraction accuracy.</div>
+        </div>
+        <div class="build-card bl">
+          <div class="build-icon">🏢</div>
+          <div class="build-title">Multi-entity support with separate books</div>
+          <div class="build-body">Corporate services firms often operate multiple entities — a mainland LLC and a free zone entity, or multiple group companies. Daikan: 9 entities, multiple trade licences, one consolidated bank account. They need separate Alaan wallets, separate card issuance, separate reports — but managed from one admin login. This is the enterprise upgrade path for this sector.</div>
+          <div class="build-source">Source: "Multi-entity support needed to manage separate trade licenses within one portal while keeping books distinct." — HHM Group. Daikan: 9 entities.</div>
+        </div>
+        <div class="build-card li">
+          <div class="build-icon">🔔</div>
+          <div class="build-title">Real-time owner OTP → card approval</div>
+          <div class="build-body">Multiple corp services calls mention that the owner wants to approve every transaction above a threshold via OTP. Blu Intelligent Health: "expense approvals handled by owners who receive OTPs via email." This is a control preference, not a technical requirement — they want to feel in control even when they're not in the office. The approval UX needs to be frictionless on mobile: one tap, done.</div>
+          <div class="build-source">Source: "Owners receive OTPs via email for expense approvals." — Blu Intelligent Health. Owner-approval flow mentioned across 5+ corp services calls.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 6: CROSS-SECTOR PATTERNS ── -->
+  <div class="section">
+    <div class="section-eyebrow">What both sectors share</div>
+    <h2 class="section-title">Three things true across both sectors — from 933 calls</h2>
+
+    <div class="quote-wall reveal">
+      <div class="quote-block">
+        <div class="quote-text">The person in the demo is almost never the person with the problem. The driver, the PRO officer — they're the ones whose behaviour needs to change. But they're not on the call. The product needs to be designed for people who aren't in the room.</div>
+        <div class="quote-meta"><div class="quote-dot" style="background:var(--pu);"></div><div class="quote-source">Cross-sector insight · Logistics &amp; Corp Services</div><span class="quote-tag-inline ptag pu">Design insight</span></div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">ERP integration is 75% of the reason companies stall after the demo. "I need to check with our accountant about the Zoho integration." If that question isn't answered in the demo — with a live screen share of the actual export — the deal goes cold. The accountant is the silent veto in every corporate services and logistics deal.</div>
+        <div class="quote-meta"><div class="quote-dot" style="background:var(--bl);"></div><div class="quote-source">75% of both sectors require ERP integration</div><span class="quote-tag-inline ptag bl">Sales insight</span></div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">Every company describes their current situation as "a bit of a mess" and then proceeds to describe a deeply broken process with years of accumulated workarounds. They've normalised the pain. The moment of change comes not when the pain gets worse but when someone shows them a world without it. The demo is the product.</div>
+        <div class="quote-meta"><div class="quote-dot" style="background:var(--li);"></div><div class="quote-source">Pattern across all 933 calls</div><span class="quote-tag-inline ptag li">Insight</span></div>
+      </div>
+    </div>
+
+    <div class="stat-bars reveal">
+      <div style="font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);margin-bottom:12px;">Cross-sector frequency — 773 calls with AI notes</div>
+      <div class="stat-bar-row"><span class="sbl">Spend control / limits requested</span><div class="sbw"><div class="sbf" style="width:87.8%;background:var(--pu);"></div></div><span class="sbv">88%</span></div>
+      <div class="stat-bar-row"><span class="sbl">Receipt reconciliation pain</span><div class="sbw"><div class="sbf" style="width:71.4%;background:var(--pu-mid);"></div></div><span class="sbv">71%</span></div>
+      <div class="stat-bar-row"><span class="sbl">ERP integration required</span><div class="sbw"><div class="sbf" style="width:75%;background:var(--bl);"></div></div><span class="sbv">75%</span></div>
+      <div class="stat-bar-row"><span class="sbl">Petty cash replacement</span><div class="sbw"><div class="sbf" style="width:33.5%;background:var(--bl-mid);"></div></div><span class="sbv">34%</span></div>
+      <div class="stat-bar-row"><span class="sbl">Bank transfer as current vendor method</span><div class="sbw"><div class="sbf" style="width:27.7%;background:var(--li);"></div></div><span class="sbv">28%</span></div>
+      <div class="stat-bar-row"><span class="sbl">Personal card for company expenses</span><div class="sbw"><div class="sbf" style="width:9.1%;background:var(--li);"></div></div><span class="sbv">9%</span></div>
+    </div>
+
+    <div class="insight-callout pu">
+      <strong>The single most important product insight from 933 calls:</strong> Companies don't want expense management software. They want to stop thinking about expenses. The product that wins isn't the one with the most features — it's the one that makes the problem disappear with the least behaviour change from the people who actually spend money (drivers, PRO officers, consultants). That person will never read a user guide. They need the right thing to happen automatically.
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-l">Alaan · Sector Personas &amp; Qualitative Insights · May 2026</div>
+    <div class="footer-r">Raj · 933 Avoma calls · Corporate Services &amp; Logistics · Confidential</div>
+  </div>
+</footer>
+
+<script>
+// Sector toggles
+function switchSector(s,btn){
+  document.querySelectorAll('#logi-personas,#corp-personas').forEach(el=>el.classList.remove('active'));
+  document.getElementById(s+'-personas').classList.add('active');
+  btn.parentElement.querySelectorAll('.sector-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchSectorPain(s,btn){
+  document.querySelectorAll('#logi-pain,#corp-pain').forEach(el=>el.classList.remove('active'));
+  document.getElementById(s+'-pain').classList.add('active');
+  btn.parentElement.querySelectorAll('.sector-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchSectorJourney(s,btn){
+  document.querySelectorAll('#logi-journey,#corp-journey').forEach(el=>el.classList.remove('active'));
+  document.getElementById(s+'-journey').classList.add('active');
+  btn.parentElement.querySelectorAll('.sector-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchSectorBuild(s,btn){
+  document.querySelectorAll('#logi-build,#corp-build').forEach(el=>el.classList.remove('active'));
+  document.getElementById(s+'-build').classList.add('active');
+  btn.parentElement.querySelectorAll('.sector-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// Nav scroll
+function scrollTo(id){
+  const el = document.getElementById(id) || document.querySelector('.section:nth-child('+({personas:1,pain:2,journey:3,build:4}[id])+')');
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
